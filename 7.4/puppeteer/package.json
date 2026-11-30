@@ -12,5 +12,8 @@
     "jest": "^27.3.1",
     "jest-puppeteer": "^6.0.0",
     "puppeteer": "^13.3.2"
+  },
+  "allowScripts": {
+    "puppeteer@13.7.0": true
   }
 }
