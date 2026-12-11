@@ -31,6 +31,17 @@ When("the user selects one seat", async function () {
   await page.click(".buying-scheme__chair_standart");
 });
 
+When("the user selects two seats", async function () {
+  await page.waitForSelector(".buying-scheme__chair_standart");
+
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+
+  const chairs = await page.$$(".buying-scheme__chair_standart");
+
+  await chairs[0].click();
+  await chairs[1].click();
+});
+
 When("the user confirms the booking", async function () {
   await Promise.all([
     page.waitForNavigation(),
@@ -47,5 +58,19 @@ Then("the payment page should be displayed", async function () {
   if (!page.url().includes("payment.php") ||
       !title.includes("Вы выбрали билеты:")) {
     throw new Error("Booking failed");
+  }
+});
+
+Then("the booking button should be disabled", async function () {
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  await page.waitForSelector(".acceptin-button");
+
+  const isDisabled = await page.$eval(
+    ".acceptin-button",
+    (button) => button.disabled
+  );
+
+  if (!isDisabled) {
+    throw new Error("Booking button should be disabled");
   }
 });
